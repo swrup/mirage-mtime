@@ -1,4 +1,25 @@
 (library
  (name mirage_mtime_solo5)
  (public_name mirage-mtime.solo5)
- (implements mirage-mtime))
+ (implements mirage-mtime)
+ (foreign_stubs
+  (language c)
+  (names mirage_mtime_stubs)))
+
+(rule
+ (target mirage_mtime_stubs.c)
+ (enabled_if
+  (<> %{context_name} "solo5"))
+ (deps
+  (:src mirage_mtime_stubs.default.c))
+ (action
+  (copy %{src} %{target})))
+
+(rule
+ (target mirage_mtime_stubs.c)
+ (enabled_if
+  (= %{context_name} "solo5"))
+ (deps
+  (:src mirage_mtime_stubs.solo5.c))
+ (action
+  (copy %{src} %{target})))
